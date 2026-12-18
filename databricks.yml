@@ -1,0 +1,34 @@
+# Databricks Asset Bundle — Lakehouse Sísmico
+# Documentação: https://docs.databricks.com/dev-tools/bundles/index.html
+
+bundle:
+  name: lakehouse_sismico
+
+include:
+  - resources/*.yml
+
+variables:
+  ano:
+    description: "Ano dos eventos sísmicos para extração na Bronze (sobrescrevível com --var ou parâmetro do Job)."
+    default: "2025"
+  extrair:
+    description: "Se 'sim', consulta as APIs USGS/EMSC; se 'nao', carrega apenas arquivos já presentes na landing."
+    default: "sim"
+  pause_status:
+    description: "Estado do agendamento do Job (PAUSED ou UNPAUSED)."
+    default: "PAUSED"
+
+targets:
+  dev:
+    # Em modo development, o DAB prefixa os nomes dos recursos com [dev <usuário>]
+    # e mantém agendamentos pausados por padrão.
+    mode: development
+    default: true
+    workspace:
+      # Usa o perfil padrão do ~/.databrickscfg (ou passe -p <perfil> no CLI)
+      root_path: /Workspace/Users/${workspace.current_user.userName}/.bundle/${bundle.name}/${bundle.target}
+
+  prod:
+    mode: production
+    workspace:
+      root_path: /Workspace/Users/${workspace.current_user.userName}/.bundle/${bundle.name}/${bundle.target}
