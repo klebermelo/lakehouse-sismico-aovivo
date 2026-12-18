@@ -1,0 +1,21 @@
+# Databricks Asset Bundles
+.databricks/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+
+# Environment & secrets
+.env
+.env.*
+.databrickscfg
+
+# OS & IDEs
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
